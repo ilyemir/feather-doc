@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Feather-DOC",
+  "version": "0.1.0",
+  "identifier": "com.ilyemir.feather-doc",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeDevCommand": "npx vite",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npx vite build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Feather-DOC",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "docx",
+          "pptx",
+          "xlsx",
+          "xls",
+          "csv",
+          "pdf"
+        ],
+        "name": "AçAMK Office Document",
+        "role": "Editor"
+      }
+    ]
+  }
+}

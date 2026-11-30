@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AçAMK Pro Office Suite</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Üst Başlık Çubuğu & Çoklu Sekme Alanı -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <span class="app-brand" style="display:inline-flex;align-items:center;gap:6px;"><svg viewBox="0 0 16 16" style="width:13px;height:13px;stroke:none;"><rect x="1" y="1" width="6" height="6" fill="#f25022"/><rect x="9" y="1" width="6" height="6" fill="#7fba00"/><rect x="1" y="9" width="6" height="6" fill="#00a4ef"/><rect x="9" y="9" width="6" height="6" fill="#ffb900"/></svg>AçAMK</span>
+        <div class="quick-actions">
+          <button id="quick-save" class="icon-btn" title="Kaydet (Ctrl+S)">
+            <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </button>
+          <button id="undo-btn" class="icon-btn" title="Geri Al (Ctrl+Z)">
+            <svg viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button id="redo-btn" class="icon-btn" title="Yinele (Ctrl+Y)">
+            <svg viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Çoklu Sekme Çubuğu -->
+      <div id="tabs-bar" class="tabs-bar"></div>
+
+      <div class="titlebar-right">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="global-search" type="text" placeholder="Belgede bul (Ctrl+F)" />
+        </div>
+        <button id="focus-mode-btn" class="icon-btn" title="Odak Modu (Şeritleri Gizle)">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Ribbon Sekmeleri -->
+    <nav id="ribbon-tabs" class="ribbon-tabs">
+      <button class="tab-btn file-tab" data-tab="file">Dosya</button>
+      <button class="tab-btn active" data-tab="home">Giriş</button>
+      <button class="tab-btn" data-tab="insert">Ekle</button>
+      <button class="tab-btn" data-tab="pdf-tools">PDF Araçları</button>
+      <button class="tab-btn" data-tab="view">Görünüm</button>
+      <div class="active-doc-meta">
+        <input id="file-name-input" class="file-name-edit" value="Adsız.docx" title="Dosya adını değiştir" />
+      </div>
+    </nav>
+
+    <!-- Ribbon Araç Şeridi -->
+    <section id="ribbon-panel" class="ribbon-panel">
+      <!-- DOSYA SEKMESİ -->
+      <div id="tab-file" class="ribbon-content hidden">
+        <div class="ribbon-group">
+          <div class="group-row">
+            <button id="open-native-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span>Dosya Aç</span>
+            </button>
+            <button id="new-doc-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Yeni Word</span>
+            </button>
+            <button id="new-ppt-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span>Yeni Sunum</span>
+            </button>
+            <button id="new-xlsx-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+              <span>Yeni Tablo</span>
+            </button>
+          </div>
+          <span class="group-label">Oluştur & Aç</span>
+        </div>
+        <div class="ribbon-divider"></div>
+        <div class="ribbon-group">
+          <div class="group-row">
+            <button id="save-btn" class="ribbon-big-btn primary">
+              <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+              <span>Kaydet</span>
+            </button>
+            <button id="save-as-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+              <span>Farklı Kaydet</span>
+            </button>
+            <button id="export-pdf-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>PDF / Yazdır</span>
+            </button>
+          </div>
+          <span class="group-label">Dışa Aktar</span>
+        </div>
+      </div>
+
+      <!-- GİRİŞ SEKMESİ -->
+      <div id="tab-home" class="ribbon-content">
+        <div class="ribbon-group">
+          <div class="group-row">
+            <select id="font-family" class="ribbon-select">
+              <option value="Calibri, sans-serif">Calibri</option>
+              <option value="'Times New Roman', serif">Times New Roman</option>
+              <option value="Arial, sans-serif">Arial</option>
+              <option value="'Inter', sans-serif">Inter</option>
+              <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+            </select>
+            <select id="font-size" class="ribbon-select small">
+              <option value="2">10 pt</option>
+              <option value="3" selected>12 pt</option>
+              <option value="4">14 pt</option>
+              <option value="5">18 pt</option>
+              <option value="6">24 pt</option>
+              <option value="7">36 pt</option>
+            </select>
+            <button data-cmd="bold" class="fmt-btn" title="Kalın (Ctrl+B)"><b>B</b></button>
+            <button data-cmd="italic" class="fmt-btn" title="İtalik (Ctrl+I)"><i>I</i></button>
+            <button data-cmd="underline" class="fmt-btn" title="Altı Çizili (Ctrl+U)"><u>U</u></button>
+            <button data-cmd="strikeThrough" class="fmt-btn" title="Üstü Çizili"><s>S</s></button>
+            <label class="color-btn" title="Metin Rengi">
+              <span>A</span>
+              <input type="color" id="fore-color" value="#f4f4f6" />
+            </label>
+            <label class="color-btn" title="Vurgu Rengi">
+              <span>BG</span>
+              <input type="color" id="hilite-color" value="#2563eb" />
+            </label>
+          </div>
+          <span class="group-label">Yazı Tipi</span>
+        </div>
+        <div class="ribbon-divider"></div>
+
+        <div class="ribbon-group">
+          <div class="group-row">
+            <button data-cmd="insertUnorderedList" class="fmt-btn" title="Madde İşareti">
+              <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+            <button data-cmd="insertOrderedList" class="fmt-btn" title="Numaralı Liste">
+              <svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/></svg>
+            </button>
+            <button data-cmd="justifyLeft" class="fmt-btn" title="Sola Hizala">
+              <svg viewBox="0 0 24 24"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+            </button>
+            <button data-cmd="justifyCenter" class="fmt-btn" title="Ortala">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg>
+            </button>
+            <button data-cmd="justifyRight" class="fmt-btn" title="Sağa Hizala">
+              <svg viewBox="0 0 24 24"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
+            </button>
+            <button data-cmd="justifyFull" class="fmt-btn" title="Yasla">
+              <svg viewBox="0 0 24 24"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>
+            </button>
+          </div>
+          <span class="group-label">Paragraf</span>
+        </div>
+        <div class="ribbon-divider"></div>
+
+        <div class="ribbon-group">
+          <div class="group-row">
+            <button data-cmd="formatBlock" data-val="P" class="style-chip">Normal</button>
+            <button data-cmd="formatBlock" data-val="H1" class="style-chip">Başlık 1</button>
+            <button data-cmd="formatBlock" data-val="H2" class="style-chip">Başlık 2</button>
+            <button data-cmd="formatBlock" data-val="H3" class="style-chip">Başlık 3</button>
+            <button data-cmd="formatBlock" data-val="BLOCKQUOTE" class="style-chip">Alıntı</button>
+            <button data-cmd="removeFormat" class="style-chip" title="Biçimlendirmeyi Temizle">Temizle</button>
+          </div>
+          <span class="group-label">Stiller</span>
+        </div>
+        <div class="ribbon-divider"></div>
+
+        <!-- Bul ve Değiştir -->
+        <div class="ribbon-group">
+          <div class="group-row">
+            <input id="find-input" class="mini-input" placeholder="Bul..." />
+            <input id="replace-input" class="mini-input" placeholder="Değiştir..." />
+            <button id="replace-all-btn" class="style-chip">Tümünü Değiştir</button>
+          </div>
+          <span class="group-label">Düzenleme</span>
+        </div>
+      </div>
+
+      <!-- EKLE SEKMESİ -->
+      <div id="tab-insert" class="ribbon-content hidden">
+        <div class="ribbon-group">
+          <div class="group-row">
+            <button id="insert-table-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+              <span>Tablo (3x3)</span>
+            </button>
+            <label for="insert-img-input" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Görsel Ekle</span>
+            </label>
+            <input type="file" id="insert-img-input" accept="image/*" hidden />
+            <button id="insert-hr-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Ayırıcı Çizgi</span>
+            </button>
+            <button id="add-slide-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
+              <span>Yeni Slayt</span>
+            </button>
+            <button id="add-row-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Tablo Satırı</span>
+            </button>
+          </div>
+          <span class="group-label">Nesneler</span>
+        </div>
+      </div>
+
+      <!-- PDF ARAÇLARI SEKMESİ (Adobe Pro Klonu) -->
+      <div id="tab-pdf-tools" class="ribbon-content hidden">
+        <div class="ribbon-group">
+          <div class="group-row">
+            <input id="pdf-note-text" class="mini-input wide" placeholder="PDF sayfasına eklenecek not..." />
+            <input id="pdf-page-num" class="mini-input num" type="number" min="1" value="1" title="Sayfa No" />
+            <button id="pdf-add-note-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <span>Not Damgala</span>
+            </button>
+            <button id="pdf-rotate-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Sayfayı Döndür</span>
+            </button>
+            <button id="pdf-del-page-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span>Sayfayı Sil</span>
+            </button>
+            <button id="pdf-merge-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              <span>PDF Birleştir</span>
+            </button>
+          </div>
+          <span class="group-label">PDF Düzenleme (Acrobat Pro)</span>
+        </div>
+      </div>
+
+      <!-- GÖRÜNÜM SEKMESİ -->
+      <div id="tab-view" class="ribbon-content hidden">
+        <div class="ribbon-group">
+          <div class="group-row">
+            <button id="toggle-outline-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              <span>Gezinti Paneli</span>
+            </button>
+            <button id="toggle-ruler-btn" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/></svg>
+              <span>Cetvel</span>
+            </button>
+            <button id="toggle-paper-theme" class="ribbon-big-btn">
+              <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span>Kağıt Modu</span>
+            </button>
+          </div>
+          <span class="group-label">Sayfa Düzeni</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ana Çalışma Alanı -->
+    <main id="workspace" class="workspace">
+      <!-- Sol Gezinti / İçindekiler Paneli -->
+      <aside id="outline-sidebar" class="outline-sidebar hidden">
+        <div class="sidebar-header">BAŞLIKLAR & GEZİNTİ</div>
+        <div id="outline-list" class="outline-list"></div>
+      </aside>
+
+      <!-- Karşılama Ekranı -->
+      <div id="empty-state" class="empty-state">
+        <div class="hero-card">
+          <div class="hero-tag">PRO DESKTOP OFFICE & PDF SUITE</div>
+          <h1>AçAMK</h1>
+          <p>DOCX, PPTX, XLSX ve PDF dosyalarını yerel hızda okur, düzenler ve kaydeder.</p>
+          <div class="quick-cards">
+            <button id="card-open" class="q-card">
+              <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <strong>Dosya Aç</strong>
+              <small>DOCX, PPTX, XLSX, PDF</small>
+            </button>
+            <button id="card-new-doc" class="q-card">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <strong>Yeni Belge</strong>
+              <small>Word (.docx)</small>
+            </button>
+            <button id="card-new-ppt" class="q-card">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+              <strong>Yeni Sunum</strong>
+              <small>PowerPoint (.pptx)</small>
+            </button>
+            <button id="card-new-xlsx" class="q-card">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+              <strong>Yeni Tablo</strong>
+              <small>Excel (.xlsx)</small>
+            </button>
+          </div>
+          <div class="drop-hint">Dosyaları doğrudan pencereye sürükleyip bırakabilirsiniz</div>
+        </div>
+      </div>
+
+      <!-- WORD (DOCX) Çalışma Alanı -->
+      <div id="word-view" class="word-view hidden">
+        <div id="ruler-bar" class="ruler-bar">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+        </div>
+        <div id="a4-page" class="a4-page dark-paper" contenteditable="true" spellcheck="false"></div>
+      </div>
+
+      <!-- POWERPOINT (PPTX) Çalışma Alanı -->
+      <div id="ppt-view" class="ppt-view hidden">
+        <aside id="slide-sidebar" class="slide-sidebar"></aside>
+        <div class="slide-stage-wrapper">
+          <div id="slide-stage" class="slide-stage"></div>
+        </div>
+      </div>
+
+      <!-- EXCEL (XLSX / CSV) Çalışma Alanı -->
+      <div id="xlsx-view" class="xlsx-view hidden">
+        <div id="sheet-tabs" class="sheet-tabs"></div>
+        <div id="grid-container" class="grid-container"></div>
+      </div>
+
+      <!-- ADOBE PDF Çalışma Alanı -->
+      <div id="pdf-view" class="pdf-view hidden">
+        <div id="pdf-pages-container" class="pdf-pages-container"></div>
+      </div>
+    <aside id="scratchpad" class="scratchpad hidden">
+      <div class="sidebar-header" style="padding:10px 10px 0;">HIZLI NOTLAR (CTRL+J)</div>
+      <textarea id="scratchpad-text" placeholder="Belge okurken buraya not al... Otomatik kaydedilir."></textarea>
+    </aside>
+    </main>
+    <div id="cmd-modal" class="cmd-modal hidden">
+      <div class="cmd-box">
+        <input id="cmd-input" placeholder="Komut ara... (Örn: PDF Birleştir, Odak Modu, Notlar)" />
+        <div id="cmd-list" class="cmd-list"></div>
+      </div>
+    </div>
+
+    <!-- Alt Durum Çubuğu -->
+    <footer class="statusbar">
+      <div class="status-left">
+        <span id="status-info">Hazır</span>
+        <span class="sep">|</span>
+        <span id="word-count">0 kelime</span>
+      </div>
+      <div class="status-right">
+        <button id="zoom-dec" class="status-btn">−</button>
+        <input id="zoom-slider" type="range" min="50" max="180" value="100" />
+        <button id="zoom-inc" class="status-btn">+</button>
+        <span id="zoom-label">100%</span>
+      </div>
+    </footer>
+
+    <input type="file" id="fallback-file-input" accept=".docx,.pptx,.xlsx,.xls,.csv,.pdf,.txt,.md" hidden />
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
